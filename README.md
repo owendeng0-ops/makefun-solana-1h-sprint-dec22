@@ -25,6 +25,8 @@ How it trades, in `main.py`:
   a falling tape.
 
 No clock, no randomness, sorted tie-breaks: two executions produce
-identical action logs. `makefun_bars.py` beside it is the kit's
-Python shim, copied unchanged. A synthetic 72-bar simulation exercised the
-order path end to end (13 orders, all protocol-valid).
+identical action logs. The bars-replay wire protocol (hello / batch /
+done JSON lines, one reply per batch) is implemented directly in
+`main.py`, so the entry is one self-contained file. A synthetic
+72-bar simulation over stdin exercised the order path end to end:
+72 replies, protocol-valid orders throughout.
